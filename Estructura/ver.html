@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimiento Continuo de Imágenes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .seccion {
+            max-width: 1200px;
+            width: 100%;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            margin: 40px 0;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            color: #fff;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+        
+        .uniforme-container {
+            position: relative;
+            overflow: hidden;
+            padding: 30px 0;
+            margin: 30px 0;
+        }
+        
+        /* Gradientes para el efecto de difuminado */
+        .uniforme-container::before,
+        .uniforme-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 150px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        .uniforme-container::before {
+            left: 0;
+            background: linear-gradient(to right, rgba(26, 42, 108, 1), rgba(26, 42, 108, 0));
+        }
+        
+        .uniforme-container::after {
+            right: 0;
+            background: linear-gradient(to left, rgba(26, 42, 108, 1), rgba(26, 42, 108, 0));
+        }
+        
+        .uniforme-scroller {
+            display: flex;
+            gap: 40px;
+            width: max-content;
+        }
+        
+        .uniforme-item {
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            flex-shrink: 0;
+            animation: mover 15s linear infinite;
+            position: relative;
+        }
+        
+        /* Retraso en la animación para cada imagen */
+        .uniforme-item:nth-child(1) { animation-delay: 0s; }
+        .uniforme-item:nth-child(2) { animation-delay: -5s; }
+        .uniforme-item:nth-child(3) { animation-delay: -10s; }
+        .uniforme-item:nth-child(4) { animation-delay: -15s; }
+        
+        .uniforme-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            animation-play-state: paused;
+        }
+        
+        .uniforme-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .uniforme-item:hover img {
+            transform: scale(1.15);
+        }
+        
+        /* Animación de izquierda a derecha */
+        @keyframes mover {
+            0% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            95% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(calc(100vw + 200px));
+                opacity: 0;
+            }
+        }
+        
+        .controls {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .info-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+            max-width: 800px;
+        }
+        
+        .info-box h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ffd166;
+        }
+        
+        .info-box ul {
+            text-align: left;
+            padding-left: 20px;
+        }
+        
+        .info-box li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 768px) {
+            .uniforme-item {
+                width: 150px;
+                height: 150px;
+            }
+            
+            h3 {
+                font-size: 2rem;
+            }
+            
+            p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="seccion">
+        <h3>Nuestro uniforme institucional</h3>
+        <p>"El uniforme escolar representa nuestra identidad institucional y promueve la igualdad entre nuestros estudiantes. Diseñado para comodidad y funcionalidad."</p>
+        
+        <div class="uniforme-container">
+            <div class="uniforme-scroller">
+                <div class="uniforme-item">
+                    <img src="https://images.unsplash.com/photo-1598032895397-b9472444bf93?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Uniforme 1">
+                </div>
+                <div class="uniforme-item">
+                    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Uniforme 2">
+                </div>
+                <div class="uniforme-item">
+                    <img src="https://images.unsplash.com/photo-1621607512012-8552ce6bde9d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Uniforme 3">
+                </div>
+                <div class="uniforme-item">
+                    <img src="https://images.unsplash.com/photo-1585123334904-845d60e97b29?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Uniforme 4">
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="speedUp()">Acelerar</button>
+            <button onclick="slowDown()">Reducir Velocidad</button>
+        </div>
+    </div>
+    
+    <div class="info-box">
+        <h4>Características de la Implementación</h4>
+        <ul>
+            <li>Movimiento continuo de izquierda a derecha con efecto de bucle infinito</li>
+            <li>Difuminado sutil en los bordes al entrar y salir</li>
+            <li>Efecto de elevación y zoom al pasar el cursor sobre las imágenes</li>
+            <li>Animación pausada al hacer hover para mejor visualización</li>
+            <li>Control de velocidad con botones interactivos</li>
+            <li>Diseño responsive que se adapta a diferentes tamaños de pantalla</li>
+            <li>Fondo degradado moderno con efecto de vidrio esmerilado</li>
+        </ul>
+    </div>
+
+    <script>
+        const items = document.querySelectorAll('.uniforme-item');
+        let speed = 15;
+        
+        function updateSpeed() {
+            items.forEach(item => {
+                item.style.animationDuration = `${speed}s`;
+            });
+        }
+        
+        function speedUp() {
+            if (speed > 5) {
+                speed -= 2;
+                updateSpeed();
+            }
+        }
+        
+        function slowDown() {
+            if (speed < 30) {
+                speed += 2;
+                updateSpeed();
+            }
+        }
+        
+        // Inicializar animaciones
+        updateSpeed();
+    </script>
+</body>
+</html>
